@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHARK EDGE NUTRITION | Suplementos Premium</title>
+    
+    <!-- Fuentes Modernas -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de Color */
+        :root {
+            --azul-shark: #0EA5E9;
+            --negro-profundo: #020617;
+            --negro-card: #0b1120;
+            --blanco: #ffffff;
+            --gris-texto: #d1d5db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            /* Fondo degradado Azul profundo a Negro */
+            background: radial-gradient(circle at top center, #0a2540 0%, #020617 100%);
+            background-attachment: fixed;
+            color: var(--blanco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 8%;
+            background: rgba(2, 6, 23, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .logo {
+            color: var(--azul-shark);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            color: var(--azul-shark);
+        }
+
+        .cart-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            position: relative;
+            background: var(--azul-shark);
+            padding: 8px 15px;
+            border-radius: 50px;
+            color: black;
+            font-weight: bold;
+        }
+
+        /* --- BANNER / HERO --- */
+        .hero {
+            height: 80vh;
+            margin-top: 60px;
+            background: linear-gradient(rgba(2, 6, 23, 0.7), rgba(2, 6, 23, 0.9)), 
+                        url('https://i.postimg.cc/YCshMQ5L/Whats-App-Image-2026-05-13-at-12-36-11.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px var(--azul-shark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            color: var(--gris-texto);
+        }
+
+        /* --- SECCIÓN SOBRE NOSOTROS --- */
+        .about {
+            padding: 80px 10%;
+            text-align: center;
+            background: transparent;
+        }
+
+        .about h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--azul-shark);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+            color: var(--gris-texto);
+            font-size: 1.1rem;
+        }
+
+        /* --- TIENDA Y FILTROS --- */
+        .shop-header {
+            padding: 40px 8% 0;
+            text-align: center;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filters button {
+            padding: 10px 25px;
+            background: rgba(14, 165, 233, 0.1);
+            border: 2px solid var(--azul-shark);
+            color: var(--blanco);
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .filters button:hover, .filters button.active {
+            background: var(--azul-shark);
+            color: black;
+        }
+
+        /* --- GRID DE PRODUCTOS --- */
+        .grid {
+            padding: 50px 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--negro-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--azul-shark);
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #0f172a;
+            padding: 20px;
+        }
+
+        .card-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: var(--azul-shark);
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            padding: 12px;
+            background: var(--azul-shark);
+            border: none;
+            color: black;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #0284c7;
+            box-shadow: 0 0 15px var(--azul-shark);
+        }
+
+        /* --- CARRITO (SIDEBAR) --- */
+        .cart-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 350px;
+            height: 100%;
+            background: #000;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.8);
+            z-index: 2000;
+            padding: 30px;
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--azul-shark);
+            padding-bottom: 10px;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        #cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: var(--negro-card);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            border: none;
+            color: white;
+            padding: 2px 8px;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+
+        .cart-footer {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--azul-shark);
+        }
+
+        .total-price {
+            font-size: 1.5rem;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 15px;
+            background: var(--azul-shark);
+            color: black;
+            border: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- CONTACTO --- */
+        .contact {
+            padding: 80px 10%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+        .contact-container {
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .contact-info {
+            text-align: left;
+        }
+
+        .contact-info h2 {
+            font-family: 'Orbitron'; 
+            font-size: 2.5rem; 
+            color: var(--azul-shark);
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--gris-texto);
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: white;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .social-link:hover {
+            color: var(--azul-shark);
+        }
+
+        .social-icon {
+            background: var(--azul-shark);
+            color: black;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        form {
+            display: grid;
+            gap: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--negro-card);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            color: white;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--azul-shark);
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 30px;
+            text-align: center;
+            background: #000;
+            border-top: 1px solid rgba(14, 165, 233, 0.2);
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .contact-info {
+                text-align: center;
+            }
+            .social-link {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            nav ul { display: none; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">SHARK NUTRITION</div>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#sobre-nosotros">Nosotros</a></li>
+            <li><a href="#tienda">Tienda</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="cart-icon" onclick="toggleCart()">🛒 <span id="count">0</span></div>
+    </nav>
+
+    <!-- Banner / Hero Section -->
+    <section id="inicio" class="hero">
+        <h1>SHARK NUTRITION</h1>
+        <p>Potencia depredadora para atletas de élite. Supera tus límites con la suplementación más pura del mercado.</p>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="sobre-nosotros" class="about">
+        <h2>¿QUIÉNES SOMOS?</h2>
+        <p>
+            SHARK EDGE NUTRITION es una marca enfocada en rendimiento, fuerza y disciplina. 
+            Creamos suplementos premium para atletas que buscan superar sus límites bajo una filosofía de excelencia y potencia absoluta.
+        </p>
+    </section>
+
+    <!-- Tienda -->
+    <section id="tienda">
+        <div class="shop-header">
+            <h2>NUESTROS SUPLEMENTOS</h2>
+            <div class="filters">
+                <button onclick="filterItems('all')" class="active">Todos</button>
+                <button onclick="filterItems('proteina')">Proteínas</button>
+                <button onclick="filterItems('creatina')">Creatinas</button>
+                <button onclick="filterItems('pre')">Pre-Entreno</button>
+            </div>
+        </div>
+
+        <div class="grid" id="product-grid">
+            <!-- Producto 1: Proteína -->
+            <div class="card" data-category="proteina">
+                <img src="https://i.postimg.cc/MTvFQJH8/Gemini-Generated-Image-1rbmm1rbmm1rbmm1.png" alt="Shark Protein">
+                <div class="card-content">
+                    <h3>SHARK PROTEIN</h3>
+                    <p class="price">$1,500</p>
+                    <button class="btn-add" onclick="addToCart('Shark Protein', 1500)">Agregar al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 2: Creatina -->
+            <div class="card" data-category="creatina">
+                <img src="https://i.postimg.cc/FRVQT4mb/Creatina.png" alt="Shark Pump Creatine">
+                <div class="card-content">
+                    <h3>SHARK PUMP CREATINE</h3>
+                    <p class="price">$800</p>
+                    <button class="btn-add" onclick="addToCart('Shark Pump Creatine', 800)">Agregar al carrito</button>
+                </div>
+            </div>
+
+            <!-- Producto 3: Preentreno -->
+            <div class="card" data-category="pre">
+                <img src="https://i.postimg.cc/kgbzjmFh/Preentreno.png" alt="Shark Power-Pre">
+                <div class="card-content">
+                    <h3>SHARK POWER-PRE</h3>
+                    <p class="price">$600</p>
+                    <button class="btn-add" onclick="addToCart('Shark Power-Pre Workout', 600)">Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>CONTÁCTANOS</h2>
+                <p>Únete a la manada y recibe asesoría profesional para alcanzar tus objetivos.</p>
+                
+                <a href="https://www.instagram.com/shark_nutrition15?igsh=MXBrcTR2N252d3ZncQ==" target="_blank" class="social-link">
+                    <div class="social-icon">📷</div>
+                    <span>@shark_nutrition15</span>
+                </a>
+                
+                <a href="mailto:sharknutrition50@gmail.com" class="social-link">
+                    <div class="social-icon">✉️</div>
+                    <span>sharknutrition50@gmail.com</span>
+                </a>
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('¡Mensaje enviado con éxito! Un asesor se contactará contigo.'); this.reset();">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <textarea rows="5" placeholder="Tu mensaje o duda..." required></textarea>
+                <button type="submit" class="btn-add">ENVIAR CONSULTA</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SHARK EDGE NUTRITION. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Carrito Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 style="font-family: 'Orbitron'; color: var(--azul-shark);">TU CARRITO</h2>
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+        </div>
+        <div id="cart-items">
+            <p style="text-align: center; margin-top: 20px; color: #555;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-price">TOTAL: $<span id="total-amount">0</span></div>
+            <button class="btn-checkout" onclick="checkout()">FINALIZAR COMPRA</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCart();
+            // Abrir carrito automáticamente al agregar
+            if(!document.getElementById('cart-sidebar').classList.contains('open')) {
+                toggleCart();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            const countSpan = document.getElementById('count');
+            const totalSpan = document.getElementById('total-amount');
+            
+            countSpan.innerText = cart.length;
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align: center; margin-top: 20px; color: #555;">Tu carrito está vacío</p>';
+                totalSpan.innerText = "0";
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <div style="font-weight: bold; font-size: 0.9rem;">${item.name}</div>
+                            <div style="color: var(--azul-shark); font-weight: bold;">$${item.price}</div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">X</button>
+                    </div>
+                `;
+                total += item.price;
+            });
+
+            container.innerHTML = html;
+            totalSpan.innerText = total.toLocaleString();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("El carrito está vacío.");
+                return;
+            }
+            alert("¡Gracias por tu compra en Shark Nutrition! 🦈🔥\n\nProcesando pedido...");
+            cart = [];
+            updateCart();
+            toggleCart();
+        }
+
+        function filterItems(category) {
+            const cards = document.querySelectorAll('.card');
+            const buttons = document.querySelectorAll('.filters button');
+            
+            // Actualizar botones
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>
